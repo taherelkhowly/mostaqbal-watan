@@ -14,7 +14,7 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-dark); overflow-x: hidden; }
-        
+
         nav { background-color: var(--white); box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; }
         .nav-logo img { height: 50px; border-radius: 50%; cursor: pointer; }
         .nav-links { display: flex; gap: 15px; flex-wrap: wrap; }
@@ -30,7 +30,7 @@
         .hero h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 10px; }
         .section-container { padding: 40px 5%; }
         .section-title { text-align: center; font-size: 2rem; color: var(--primary-blue); margin-bottom: 30px; font-weight: 900; }
-        
+
         .table-container { background: var(--white); border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); overflow-x: auto; margin-bottom: 30px; }
         table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
         th { background-color: var(--primary-blue); color: var(--white); padding: 15px; font-weight: 700; white-space: nowrap; }
@@ -59,16 +59,17 @@
         .chart-container { background: var(--white); padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .btn-back { background: var(--primary-blue); color: var(--white); padding: 10px 20px; border-radius: 50px; border: none; cursor: pointer; font-weight: 700; margin-bottom: 20px; }
         .form-box { background: var(--white); padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .form-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; }
+        .form-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
         .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 200px; }
-        .form-group label { font-weight: 700; color: var(--text-dark); }
+        .form-group label { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
         .form-group input, .form-group select { padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Cairo', sans-serif; outline: none; }
-        
-        .btn-main { background: var(--primary-blue); color: var(--white); padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+
+        .btn-main { background: var(--primary-blue); color: var(--white); padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .btn-main:hover { opacity: 0.9; }
         .btn-delete { background: var(--danger); color: white; padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
-        
+
         .attendance-list { display: flex; flex-direction: column; gap: 10px; }
-        .attendance-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: #f9f9f9; border-radius: 10px; border-right: 4px solid var(--primary-blue); }
+        .attendance-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: #f9f9f9; border-radius: 10px; border-right: 4px solid var(--primary-blue); flex-wrap: wrap; gap: 10px; }
         .status-buttons { display: flex; gap: 10px; }
         .status-btn { padding: 5px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: 700; color: white; opacity: 0.5; transition: 0.2s; }
         .status-btn.active { opacity: 1; transform: scale(1.05); }
@@ -76,7 +77,6 @@
         .btn-absent { background: var(--danger); }
         .btn-excused { background: var(--warning); }
 
-        /* تصميم صفحة الطباعة (كشف التوقيعات) */
         .pdf-layout { background: white; max-width: 800px; margin: 0 auto; padding: 30px; border: 1px solid #ddd; border-radius: 10px; }
         .pdf-header { border-bottom: 2px solid var(--primary-blue); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
         .pdf-header h2 { color: var(--primary-blue); margin: 0; }
@@ -93,28 +93,47 @@
             .page:not(#page-print-sheet) { display: none !important; }
         }
 
-        @media (max-width: 768px) { .cards-container { flex-direction: column; align-items: center; } }
+        @media (max-width: 768px) {
+            .cards-container { flex-direction: column; align-items: center; }
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" style="position:fixed; inset:0; background:linear-gradient(135deg,#0d47a1,#1976d2); display:flex; align-items:center; justify-content:center; z-index:9999;">
+        <div style="background:#fff; padding:40px; border-radius:15px; box-shadow:0 20px 40px rgba(0,0,0,0.3); width:90%; max-width:400px; text-align:center;">
+            <img src="logo.jfif" style="height:80px; border-radius:50%; margin-bottom:15px;" onerror="this.style.display='none'">
+            <h2 style="color:#0d47a1; margin-bottom:20px;">تسجيل الدخول</h2>
+            <input type="email" id="login-email" placeholder="البريد الإلكتروني" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px; text-align:right; font-family:Cairo,sans-serif;">
+            <input type="password" id="login-password" placeholder="كلمة المرور" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; text-align:right; font-family:Cairo,sans-serif;">
+            <button onclick="doLogin()" style="width:100%; padding:12px; background:#0d47a1; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-family:Cairo,sans-serif;">دخول</button>
+            <p id="login-error" style="color:#d32f2f; margin-top:10px; font-size:0.9rem;"></p>
+        </div>
+    </div>
+
     <nav>
-        <div class="nav-logo" onclick="switchPage('home')"><img src="logo.jfif" alt="شعار"></div>
+        <div class="nav-logo" onclick="switchPage('home')"><img src="logo.jfif" alt="شعار" onerror="this.style.display='none'"></div>
         <div class="nav-links">
             <a onclick="switchPage('home')" id="nav-home" class="active">الرئيسية</a>
             <a onclick="switchPage('members')" id="nav-members">الأعضاء</a>
             <a onclick="switchPage('structure')" id="nav-structure">الهيكل التنظيمي</a>
             <a onclick="switchPage('attendance')" id="nav-attendance">تسجيل الحضور</a>
             <a onclick="switchPage('reports')" id="nav-reports">التقارير</a>
+            <a onclick="switchPage('audit')" id="nav-audit">سجل التدقيق</a>
+            <a onclick="doLogout()" id="nav-logout" style="color:var(--danger);">تسجيل الخروج</a>
         </div>
     </nav>
 
     <!-- الصفحة الرئيسية -->
     <div id="page-home" class="page active">
         <section class="hero">
-            <img src="logo.jfif" class="hero-logo">
+            <img src="logo.jfif" class="hero-logo" onerror="this.style.display='none'">
             <h1>معاً نصنع مستقبل وطن</h1>
             <p>منصة إدارة قاعدة بيانات أعضاء حزب مستقبل وطن</p>
+            <p id="welcome-user" style="margin-top:15px; font-weight:700; opacity:0.9;"></p>
         </section>
         <section class="section-container">
             <div class="cards-container" style="justify-content: space-around;">
@@ -129,16 +148,68 @@
     <div id="page-members" class="page">
         <section class="section-container">
             <h2 class="section-title">قاعدة بيانات الأعضاء</h2>
-            <div style="margin-bottom: 20px;">
-                <input type="text" id="search-input" placeholder="ابحث بالاسم أو الموبايل..." onkeyup="filterMembers()" style="padding: 12px 20px; border: 1px solid #ddd; border-radius: 50px; width: 100%; max-width: 400px; outline:none;">
+
+            <!-- شريط الأدوات -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px; align-items:center;">
+                <input type="text" id="search-input" placeholder="ابحث بالاسم أو الموبايل أو الرقم القومي..." onkeyup="filterMembers()" style="padding:12px 20px; border:1px solid #ddd; border-radius:50px; flex:1; min-width:250px; outline:none; font-family:Cairo,sans-serif;">
+                <select id="filter-unit" onchange="filterMembers()" style="padding:12px; border:1px solid #ddd; border-radius:50px; outline:none; font-family:Cairo,sans-serif;">
+                    <option value="">كل الأمانات/الوحدات</option>
+                </select>
+                <select id="filter-role" onchange="filterMembers()" style="padding:12px; border:1px solid #ddd; border-radius:50px; outline:none; font-family:Cairo,sans-serif;">
+                    <option value="">كل المواقع</option>
+                </select>
+                <button class="btn-main" id="btn-add-member" onclick="openMemberForm()">➕ إضافة عضو</button>
+                <button class="btn-main" style="background:var(--success);" onclick="exportToExcel()">⬇️ تصدير Excel</button>
             </div>
+
+            <!-- نموذج إضافة/تعديل -->
+            <div class="form-box" id="member-form-box" style="display:none;">
+                <h3 style="color:var(--primary-blue); margin-bottom:15px;" id="member-form-title">إضافة عضو جديد</h3>
+                <input type="hidden" id="edit-member-id">
+                <div class="form-row">
+                    <div class="form-group"><label>الاسم *</label><input type="text" id="f-name"></div>
+                    <div class="form-group"><label>الرقم القومي (14 رقم) *</label><input type="text" id="f-national" maxlength="14" dir="ltr" oninput="validateNationalId()"></div>
+                    <div class="form-group"><label>الهاتف</label><input type="text" id="f-phone" dir="ltr" placeholder="01xxxxxxxxx"></div>
+                    <div class="form-group"><label>رقم العضوية</label><input type="text" id="f-membership" dir="ltr"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>الموقع التنظيمي *</label>
+                        <select id="f-role">
+                            <option value="">-- اختر --</option>
+                            <option>أمين القسم</option>
+                            <option>أمين مساعد</option>
+                            <option>أمين التنظيم</option>
+                            <option>أمين الشياخ</option>
+                            <option>عضو هيئة مكتب</option>
+                            <option>أمين أمانة</option>
+                            <option>عضو</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>الأمانة / الوحدة *</label>
+                        <select id="f-unit"><option value="">-- اختر --</option></select>
+                    </div>
+                    <div class="form-group"><label>الوظيفة</label><input type="text" id="f-job"></div>
+                    <div class="form-group"><label>المؤهل</label><input type="text" id="f-qualification"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;"><label>العنوان</label><input type="text" id="f-address"></div>
+                    <div class="form-group"><label>تاريخ الميلاد</label><input type="date" id="f-birth"></div>
+                    <div class="form-group"><label>رابط الصورة</label><input type="text" id="f-image" dir="ltr" placeholder="https://..."></div>
+                </div>
+                <p id="national-error" style="color:var(--danger); font-size:0.85rem;"></p>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button class="btn-main" onclick="saveMember()">💾 حفظ</button>
+                    <button class="btn-main" style="background:var(--text-light);" onclick="closeMemberForm()">إلغاء</button>
+                </div>
+            </div>
+
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
                             <th>الصورة</th><th>الأسم</th><th>الرقم القومي</th><th>رقم الهاتف</th>
                             <th>الموقع التنظيمي</th><th>رقم العضويه</th><th>أمانة / وحدة حزبية</th>
-                            <th>الوظيفة</th><th>المؤهل</th><th>العنوان</th>
+                            <th>الوظيفة</th><th>المؤهل</th><th>العنوان</th><th>إجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="members-tbody"></tbody>
@@ -235,21 +306,33 @@
                 <h3 style="text-align:center; margin-bottom:15px;">توزيع الأعضاء حسب التشكيلات</h3>
                 <canvas id="unitsChart"></canvas>
             </div>
-            <div class="table-container" id="reports-table-container">
+            <div class="table-container">
                 <h3 style="padding: 20px; color: var(--primary-blue);">سجل الاجتماعات</h3>
                 <table>
                     <thead>
                         <tr>
-                            <th>الاجتماع</th>
-                            <th>التشكيل</th>
-                            <th>التاريخ</th>
-                            <th>حضور</th>
-                            <th>غياب</th>
-                            <th>اعتذار</th>
-                            <th>كشف التوقيعات</th>
+                            <th>الاجتماع</th><th>التشكيل</th><th>التاريخ</th>
+                            <th>حضور</th><th>غياب</th><th>اعتذار</th><th>كشف التوقيعات</th>
                         </tr>
                     </thead>
                     <tbody id="reports-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحة سجل التدقيق -->
+    <div id="page-audit" class="page">
+        <section class="section-container">
+            <h2 class="section-title">سجل التدقيق</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الوقت</th><th>المستخدم</th><th>الجدول</th><th>الإجراء</th><th>رقم السجل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audit-tbody"></tbody>
                 </table>
             </div>
         </section>
@@ -262,24 +345,23 @@
                 <button class="btn-main" onclick="window.print()" style="background: var(--success);">🖨️ طباعة / حفظ PDF</button>
                 <button class="btn-main" onclick="switchPage('reports')" style="background: var(--text-light);">رجوع</button>
             </div>
-            
             <div class="pdf-layout" id="print-area">
                 <div class="pdf-header">
                     <div>
                         <h2>حزب مستقبل وطن</h2>
                         <p style="margin: 5px 0 0 0; color: var(--text-light);">قسم مصر القديمة والمنيل</p>
                     </div>
-                    <img src="logo.jfif" alt="شعار" style="height: 60px; border-radius: 50%;">
+                    <img src="logo.jfif" alt="شعار" style="height: 60px; border-radius: 50%;" onerror="this.style.display='none'">
                 </div>
                 <h3 id="print-committee-name" style="color: var(--primary-blue); margin-bottom: 5px;">كشف حضور اجتماع</h3>
                 <p id="print-meeting-title" style="font-weight: bold; font-size: 1.2rem; margin-bottom: 5px;"></p>
                 <p id="print-meeting-date" style="color: var(--text-light); margin-bottom: 20px;"></p>
-                
                 <table class="pdf-table">
                     <thead>
                         <tr>
                             <th style="width: 50px;">م</th>
                             <th>الاسم</th>
+                            <th>الرقم القومي</th>
                             <th>الصفة التنظيمية</th>
                             <th>التوقيع</th>
                         </tr>
@@ -290,457 +372,621 @@
         </section>
     </div>
 
-    <script type="module">
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-        const SUPABASE_URL = "https://pqqbrtirtciziuvlnlqp.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_dtBMwZNzNYU1N0fzB67riQ_jLO_2MP6";
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+<script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const SUPABASE_URL = "https://pqqbrtirtciziuvlnlqp.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_dtBMwZNzNYU1N0fzB67riQ_jLO_2MP6";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        let allMembers = [];
-        let displayedCount = 0;
-        const CHUNK_SIZE = 30;
-        let chartInstance = null;
-        let currentAttendance = [];
+    let allMembers = [];
+    let displayedCount = 0;
+    const CHUNK_SIZE = 30;
+    let chartInstance = null;
+    let currentAttendance = [];
+    let currentUser = null;
 
-        const amanatList = ["أمانة العضوية", "أمانة الشباب", "أمانة المرأة", "أمانة المجالس المحلية", "أمانة الإعلام", "أمانة العلاقات العامة", "أمانة العمل الجماهيري", "أمانة المهنيين", "أمانة التدريب والتثقيف", "أمانة العمال", "أمانة ذوي الهمم", "أمانة التعليم والبحث العلمي", "أمانة المتابعة", "أمانة تنمية الموارد", "أمانة الشئون القانونية", "أمانة الإسكان والمرافق", "أمانة الثقافة والفنون والرياضة", "أمانة المشروعات الصغيرة والمتوسطة", "أمانة العلاقات الحكومية", "أمانة الصحه والسكان", "أمانة العمل الأهلي", "أمانة البيئة"];
-        const wehdatList = ["أثر النبي", "كوم غراب", "الكفور", "عين الصيرة", "أبو السعود", "المنيل", "الروضة", "الخوخة"];
+    const amanatList = ["أمانة العضوية","أمانة الشباب","أمانة المرأة","أمانة المجالس المحلية","أمانة الإعلام","أمانة العلاقات العامة","أمانة العمل الجماهيري","أمانة المهنيين","أمانة التدريب والتثقيف","أمانة العمال","أمانة ذوي الهمم","أمانة التعليم والبحث العلمي","أمانة المتابعة","أمانة تنمية الموارد","أمانة الشئون القانونية","أمانة الإسكان والمرافق","أمانة الثقافة والفنون والرياضة","أمانة المشروعات الصغيرة والمتوسطة","أمانة العلاقات الحكومية","أمانة الصحه والسكان","أمانة العمل الأهلي","أمانة البيئة"];
+    const wehdatList = ["أثر النبي","كوم غراب","الكفور","عين الصيرة","أبو السعود","المنيل","الروضة","الخوخة"];
 
-        window.switchPage = function(pageId) {
-            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
-            document.getElementById('page-' + pageId).classList.add('active');
-            const navLink = document.getElementById('nav-' + pageId);
-            if (navLink) navLink.classList.add('active');
-            window.scrollTo(0, 0);
-            
-            if(pageId === 'members') { displayedCount = 0; loadMembers(); }
-            if(pageId === 'structure') loadStructure();
-            if(pageId === 'reports') loadReports();
-        }
-
-        async function loadMembers() {
-            try {
-                let allData = [];
-                let from = 0;
-                let to = 999;
-                while(true) {
-                    const { data, error } = await supabase.from('members').select('*').range(from, to);
-                    if(error) throw error;
-                    allData = allData.concat(data);
-                    if(data.length < 1000) break;
-                    from += 1000; to += 1000;
-                }
-                allMembers = allData;
-                document.getElementById('home-total-members').innerText = allMembers.length;
-                renderTable();
-            } catch (error) {
-                document.getElementById('members-tbody').innerHTML = `<tr><td colspan="10" style="text-align:center; color:red;">حدث خطأ: ${error.message}</td></tr>`;
-            }
-        }
-
-        function renderTable() {
-            displayedCount = 0;
-            document.getElementById('members-tbody').innerHTML = '';
-            loadMore();
-        }
-
-        window.loadMore = function() {
-            const tbody = document.getElementById('members-tbody');
-            const nextChunk = allMembers.slice(displayedCount, displayedCount + CHUNK_SIZE);
-            
-            nextChunk.forEach(member => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><img src="${member.image_url || 'person.png'}" class="td-img" onerror="this.src='person.png'"></td>
-                    <td style="font-weight: 700;">${member.name}</td>
-                    <td dir="ltr" style="text-align:right;">${member.national_id || '-'}</td>
-                    <td dir="ltr" style="text-align:right;">${member.phone || '-'}</td>
-                    <td><span class="member-role">${member.role}</span></td>
-                    <td dir="ltr" style="text-align:right;">${member.membership_number || '-'}</td>
-                    <td>${member.unit}</td>
-                    <td>${member.job || '-'}</td>
-                    <td>${member.qualification || '-'}</td>
-                    <td>${member.address || '-'}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-            
-            displayedCount += nextChunk.length;
-            const btn = document.getElementById('load-more-btn');
-            btn.style.display = (displayedCount >= allMembers.length) ? 'none' : 'block';
-        }
-
-        window.filterMembers = function() {
-            const term = document.getElementById('search-input').value.toLowerCase();
-            const filtered = allMembers.filter(m => m.name.toLowerCase().includes(term) || (m.phone && m.phone.includes(term)));
-            const tbody = document.getElementById('members-tbody');
-            tbody.innerHTML = '';
-            
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;">لا يوجد نتائج.</td></tr>';
+    // ============ المصادقة ============
+    window.doLogin = async function() {
+        const email = document.getElementById('login-email').value.trim();
+        const pass = document.getElementById('login-password').value;
+        const errEl = document.getElementById('login-error');
+        errEl.innerText = '';
+        try {
+            const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
+            if (error) throw error;
+            const { data: userRow } = await supabase.from('app_users').select('*').eq('email', email).maybeSingle();
+            if (!userRow) {
+                errEl.innerText = 'هذا الحساب غير مصرح له. راجع أمين التنظيم.';
+                await supabase.auth.signOut();
                 return;
             }
-
-            filtered.forEach(member => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><img src="${member.image_url || 'person.png'}" class="td-img" onerror="this.src='person.png'"></td>
-                    <td style="font-weight: 700;">${member.name}</td>
-                    <td dir="ltr" style="text-align:right;">${member.national_id || '-'}</td>
-                    <td dir="ltr" style="text-align:right;">${member.phone || '-'}</td>
-                    <td><span class="member-role">${member.role}</span></td>
-                    <td dir="ltr" style="text-align:right;">${member.membership_number || '-'}</td>
-                    <td>${member.unit}</td>
-                    <td>${member.job || '-'}</td>
-                    <td>${member.qualification || '-'}</td>
-                    <td>${member.address || '-'}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-            document.getElementById('load-more-btn').style.display = 'none'; 
+            currentUser = userRow;
+            applyPermissions();
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('welcome-user').innerText = `مرحباً: ${currentUser.full_name || currentUser.email} (${currentUser.role})`;
+            await loadMembers();
+        } catch (e) {
+            errEl.innerText = 'خطأ: ' + e.message;
         }
+    };
 
-        function normalizeText(text) {
-            if(!text) return '';
-            return text.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
-        }
+    window.doLogout = async function() {
+        await supabase.auth.signOut();
+        currentUser = null;
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('login-email').value = '';
+        document.getElementById('login-password').value = '';
+    };
 
-        async function loadStructure() {
-            if(allMembers.length === 0) await loadMembers();
+    function applyPermissions() {
+        const canEdit = currentUser && ['admin','ameen_qism','ameen_wehd'].includes(currentUser.role);
+        const addBtn = document.getElementById('btn-add-member');
+        if (addBtn) addBtn.style.display = canEdit ? 'inline-block' : 'none';
+    }
 
-            const leader = allMembers.find(m => m.role === 'أمين القسم');
-            document.getElementById('level-leader').innerHTML = leader ? `
-                <div class="org-card card-leader">
-                    <img src="${leader.image_url || 'person.png'}">
-                    <h4>${leader.name}</h4>
-                    <p>أمين القسم</p>
-                </div>
-            ` : '<p>غير محدد</p>';
-
-            const assistants = allMembers.filter(m => m.role === 'أمين مساعد' && m.unit === 'هيئة مكتب القسم');
-            document.getElementById('level-assistants').innerHTML = '';
-            assistants.forEach(ast => {
-                document.getElementById('level-assistants').innerHTML += `
-                    <div class="org-card">
-                        <img src="${ast.image_url || 'person.png'}">
-                        <h4>${ast.name}</h4>
-                        <p>أمين مساعد</p>
-                    </div>
-                `;
-            });
-
-            const tanzim = allMembers.find(m => m.role === 'أمين التنظيم');
-            document.getElementById('level-tanzim').innerHTML = tanzim ? `
-                <div class="org-card" onclick="openDetails('أمانة التنظيم')" style="cursor:pointer;">
-                    <img src="${tanzim.image_url || 'person.png'}">
-                    <h4>${tanzim.name}</h4>
-                    <p>أمين التنظيم</p>
-                </div>
-            ` : '<p>غير محدد</p>';
-
-            const amanatContainer = document.getElementById('level-amanat');
-            amanatContainer.innerHTML = '';
-            const synonyms = {
-                "ذوي الهمم": "الاشخاص ذوى الاعاقة",
-                "الصحه والسكان": "الصحة والاسكان",
-                "الاسكان والمرافق": "الاسكان والمرافق",
-                "العمل الاهلي": "العمل الاهلي",
-                "الاعلام": "الاعلام",
-                "المرأة": "المراة"
-            };
-
-            amanatList.forEach(amanah => {
-                let searchPart = amanah.replace('أمانة', '').trim();
-                let normalizedSearch = normalizeText(searchPart);
-                if (synonyms[searchPart]) normalizedSearch = normalizeText(synonyms[searchPart]);
-
-                const ameen = allMembers.find(m => 
-                    m.unit === 'هيئة مكتب القسم' && 
-                    m.role.includes('أمين') && 
-                    !m.role.includes('مساعد') &&
-                    (normalizeText(m.role).includes(normalizedSearch) || normalizeText(m.role).includes(normalizeText(searchPart)))
-                );
-                
-                amanatContainer.innerHTML += `
-                    <div class="org-card" onclick="openDetails('${amanah}')" style="cursor:pointer;">
-                        <img src="${ameen ? (ameen.image_url || 'person.png') : 'person.png'}">
-                        <h4>${ameen ? ameen.name : 'غير محدد'}</h4>
-                        <p>${amanah}</p>
-                    </div>
-                `;
-            });
-
-            const officeMembers = allMembers.filter(m => m.unit === 'هيئة مكتب القسم' && m.role === 'عضو هيئة مكتب');
-            const officeContainer = document.getElementById('level-office-members');
-            officeContainer.innerHTML = '';
-            if(officeMembers.length === 0) {
-                officeContainer.innerHTML = '<p>غير محدد</p>';
-            } else {
-                officeMembers.forEach(member => {
-                    officeContainer.innerHTML += `
-                        <div class="org-card">
-                            <img src="${member.image_url || 'person.png'}">
-                            <h4>${member.name}</h4>
-                            <p>عضو هيئة مكتب</p>
-                        </div>
-                    `;
-                });
+    // ============ تحميل الأعضاء ============
+    async function loadMembers() {
+        try {
+            let query = supabase.from('members').select('*');
+            if (currentUser && currentUser.role === 'ameen_wehd' && currentUser.unit_scope) {
+                query = query.eq('unit', currentUser.unit_scope);
             }
-
-            const wehdatContainer = document.getElementById('level-wehdat');
-            wehdatContainer.innerHTML = '';
-            wehdatList.forEach(wehda => {
-                const ameen = allMembers.find(m => 
-                    m.unit === wehda && 
-                    (m.role.includes('أمين الشياخ') || m.role.includes('أمين التنظيم'))
-                );
-                
-                wehdatContainer.innerHTML += `
-                    <div class="org-card" onclick="openDetails('${wehda}')" style="cursor:pointer;">
-                        <img src="${ameen ? (ameen.image_url || 'person.png') : 'person.png'}">
-                        <h4>${ameen ? ameen.name : 'غير محدد'}</h4>
-                        <p>${wehda}</p>
-                    </div>
-                `;
-            });
-        }
-
-        window.openDetails = async function(title) {
-            document.getElementById('details-title').innerText = title;
-            window.switchPage('details');
-            
-            const committeeGrid = document.getElementById('committee-members');
-            committeeGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">جاري التحميل...</p>';
-            
-            if(allMembers.length === 0) await loadMembers();
-            
-            const committeeMembers = allMembers.filter(m => m.unit === title);
-            
-            committeeGrid.innerHTML = '';
-            if(committeeMembers.length === 0) {
-                committeeGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">لا يوجد أعضاء مسجلين.</p>';
-            } else {
-                committeeMembers.forEach(member => {
-                    committeeGrid.innerHTML += `
-                        <div class="org-card">
-                            <img src="${member.image_url || 'person.png'}">
-                            <h4>${member.name}</h4>
-                            <p>${member.role}</p>
-                        </div>
-                    `;
-                });
-            }
-        };
-
-        window.loadAttendanceList = async function() {
-            const title = document.getElementById('meeting-title').value;
-            const committee = document.getElementById('meeting-committee').value;
-            const date = document.getElementById('meeting-date').value;
-
-            if(!title || !date) {
-                alert('من فضلك اكتب عنوان الاجتماع والتاريخ');
-                return;
-            }
-
-            if(allMembers.length === 0) await loadMembers();
-
-            let targetMembers = [];
-            if(committee === 'هيئة مكتب القسم') {
-                targetMembers = allMembers.filter(m => m.unit === 'هيئة مكتب القسم');
-            } else {
-                targetMembers = allMembers.filter(m => m.unit === committee);
-            }
-
-            currentAttendance = targetMembers.map(m => ({ name: m.name, status: '' }));
-            
-            const listContainer = document.getElementById('attendance-list');
-            listContainer.innerHTML = '';
-            document.getElementById('attendance-title').innerText = `قائمة حضور: ${committee}`;
-            document.getElementById('attendance-box').style.display = 'block';
-
-            targetMembers.forEach((member, index) => {
-                listContainer.innerHTML += `
-                    <div class="attendance-item">
-                        <span style="font-weight: 700;">${member.name}</span>
-                        <div class="status-buttons">
-                            <button class="status-btn btn-present" onclick="setStatus(${index}, 'حاضر', this)">حاضر</button>
-                            <button class="status-btn btn-absent" onclick="setStatus(${index}, 'غائب', this)">غائب</button>
-                            <button class="status-btn btn-excused" onclick="setStatus(${index}, 'اعتذر', this)">اعتذر</button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        window.setStatus = function(index, status, btn) {
-            currentAttendance[index].status = status;
-            const parent = btn.parentElement;
-            parent.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-
-        window.saveAttendance = async function() {
-            const title = document.getElementById('meeting-title').value;
-            const committee = document.getElementById('meeting-committee').value;
-            const date = document.getElementById('meeting-date').value;
-
-            const missing = currentAttendance.find(a => a.status === '');
-            if(missing) {
-                alert('من فضلك سجل حضور كل الأعضاء أولاً.');
-                return;
-            }
-
-            try {
-                const { data: meetingData, error: meetingError } = await supabase
-                    .from('meetings')
-                    .insert([{ title, committee, meeting_date: date }])
-                    .select();
-
-                if (meetingError) throw meetingError;
-                const meetingId = meetingData[0].id;
-
-                const attendanceRecords = currentAttendance.map(a => ({
-                    meeting_id: meetingId,
-                    member_name: a.name,
-                    status: a.status
-                }));
-
-                const { error: attendanceError } = await supabase
-                    .from('attendance')
-                    .insert(attendanceRecords);
-
-                if (attendanceError) throw attendanceError;
-
-                alert('تم حفظ الحضور بنجاح! 🎉');
-                document.getElementById('attendance-box').style.display = 'none';
-                document.getElementById('meeting-title').value = '';
-                
-                loadReports();
-
-            } catch (error) {
-                alert('حدث خطأ: ' + error.message);
-            }
-        }
-
-        async function loadReports() {
-            if(allMembers.length === 0) await loadMembers();
-            
-            const counts = {};
-            allMembers.forEach(m => { const u = m.unit || 'غير محدد'; counts[u] = (counts[u] || 0) + 1; });
-            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-            
-            if(chartInstance) chartInstance.destroy();
-            const ctx = document.getElementById('unitsChart').getContext('2d');
-            chartInstance = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: sorted.map(item => item[0]),
-                    datasets: [{ label: 'عدد الأعضاء', data: sorted.map(item => item[1]), backgroundColor: '#1976d2' }]
-                },
-                options: { responsive: true, plugins: { legend: { display: false } } }
-            });
-
-            const tbody = document.getElementById('reports-tbody');
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">جاري تحميل التقارير...</td></tr>';
-
-            const { data: meetings, error } = await supabase
-                .from('meetings')
-                .select('*')
-                .order('meeting_date', { ascending: false });
-
-            if(error) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">خطأ: ${error.message}</td></tr>`;
-                return;
-            }
-
-            if(meetings.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا يوجد اجتماعات مسجلة حتى الآن.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = '';
-            for(let meeting of meetings) {
-                const { data: attendance } = await supabase
-                    .from('attendance')
-                    .select('*')
-                    .eq('meeting_id', meeting.id);
-
-                const present = attendance.filter(a => a.status === 'حاضر').length;
-                const absent = attendance.filter(a => a.status === 'غائب').length;
-                const excused = attendance.filter(a => a.status === 'اعتذر').length;
-
-                tbody.innerHTML += `
-                    <tr>
-                        <td style="font-weight: 700;">${meeting.title}</td>
-                        <td>${meeting.committee}</td>
-                        <td dir="ltr">${meeting.meeting_date}</td>
-                        <td style="color: var(--success); font-weight: 700;">${present}</td>
-                        <td style="color: var(--danger); font-weight: 700;">${absent}</td>
-                        <td style="color: var(--warning); font-weight: 700;">${excused}</td>
-                        <td>
-                            <button class="btn-add" style="background: var(--primary-blue); padding: 5px 10px; font-size: 0.8rem; display:inline-block; margin:0 5px;" onclick="showPrintSheet('${meeting.id}', '${meeting.title}', '${meeting.committee}', '${meeting.meeting_date}')">كشف التوقيعات</button>
-                            <button class="btn-delete" onclick="deleteMeeting('${meeting.id}')">حذف</button>
-                        </td>
-                    </tr>
-                `;
-            }
-        };
-
-        window.showPrintSheet = async function(meetingId, title, committee, date) {
-            document.getElementById('print-meeting-title').innerText = title;
-            document.getElementById('print-committee-name').innerText = committee;
-            document.getElementById('print-meeting-date').innerText = 'التاريخ: ' + date;
-            
-            const tbody = document.getElementById('print-tbody');
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>';
-
-            const { data: attendance, error } = await supabase
-                .from('attendance')
-                .select('*')
-                .eq('meeting_id', meetingId);
-
-            if(error) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:red;">خطأ: ${error.message}</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = '';
-            let counter = 1;
-            for(let record of attendance) {
-                const member = allMembers.find(m => m.name === record.member_name);
-                const role = member ? member.role : '-';
-
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${counter++}</td>
-                        <td style="font-weight:700;">${record.member_name}</td>
-                        <td>${role}</td>
-                        <td style="width: 150px;"></td>
-                    </tr>
-                `;
-            }
-
-            window.switchPage('print-sheet');
-        };
-
-        window.deleteMeeting = async function(meetingId) {
-            if(!confirm('هل أنت متأكد من حذف هذا الاجتماع؟')) return;
-            
-            try {
-                const { error } = await supabase
-                    .from('meetings')
-                    .delete()
-                    .eq('id', meetingId);
-                
+            let allData = [];
+            let from = 0, to = 999;
+            while (true) {
+                const { data, error } = await query.range(from, to);
                 if (error) throw error;
-                alert('تم حذف الاجتماع بنجاح!');
-                loadReports();
-            } catch (error) {
-                alert('حدث خطأ أثناء الحذف: ' + error.message);
+                allData = allData.concat(data);
+                if (data.length < 1000) break;
+                from += 1000; to += 1000;
             }
+            allMembers = allData;
+            document.getElementById('home-total-members').innerText = allMembers.length;
+            populateFilters();
+            renderTable();
+        } catch (error) {
+            document.getElementById('members-tbody').innerHTML = `<tr><td colspan="11" style="text-align:center; color:red;">حدث خطأ: ${error.message}</td></tr>`;
+        }
+    }
+
+    function populateFilters() {
+        const unitSel = document.getElementById('filter-unit');
+        const roleSel = document.getElementById('filter-role');
+        const formUnit = document.getElementById('f-unit');
+        const allUnits = ['هيئة مكتب القسم', ...amanatList, ...wehdatList];
+        const allRoles = ['أمين القسم','أمين مساعد','أمين التنظيم','أمين الشياخ','عضو هيئة مكتب','أمين أمانة','عضو'];
+        unitSel.innerHTML = '<option value="">كل الأمانات/الوحدات</option>' + allUnits.map(u => `<option>${u}</option>`).join('');
+        roleSel.innerHTML = '<option value="">كل المواقع</option>' + allRoles.map(r => `<option>${r}</option>`).join('');
+        formUnit.innerHTML = '<option value="">-- اختر --</option>' + allUnits.map(u => `<option>${u}</option>`).join('');
+    }
+
+    // ============ عرض الجدول ============
+    function rowHtml(member) {
+        const canEdit = currentUser && (
+            ['admin','ameen_qism'].includes(currentUser.role) ||
+            (currentUser.role === 'ameen_wehd' && member.unit === currentUser.unit_scope)
+        );
+        const safeName = (member.name || '').replace(/'/g, '');
+        return `
+            <td><img src="${member.image_url || 'person.png'}" class="td-img" onerror="this.src='person.png'"></td>
+            <td style="font-weight: 700;">${member.name || '-'}</td>
+            <td dir="ltr" style="text-align:right;">${member.national_id || '-'}</td>
+            <td dir="ltr" style="text-align:right;">${member.phone || '-'}</td>
+            <td><span class="member-role">${member.role || '-'}</span></td>
+            <td dir="ltr" style="text-align:right;">${member.membership_number || '-'}</td>
+            <td>${member.unit || '-'}</td>
+            <td>${member.job || '-'}</td>
+            <td>${member.qualification || '-'}</td>
+            <td>${member.address || '-'}</td>
+            <td>
+                ${canEdit ? `<button class="btn-main" style="padding:5px 10px; font-size:0.8rem; background:var(--light-blue);" onclick="editMember('${member.id}')">تعديل</button>` : ''}
+                ${canEdit ? `<button class="btn-delete" onclick="deleteMember('${member.id}', '${safeName}')">حذف</button>` : ''}
+            </td>`;
+    }
+
+    function renderTable() {
+        displayedCount = 0;
+        document.getElementById('members-tbody').innerHTML = '';
+        loadMore();
+    }
+
+    window.loadMore = function() {
+        const tbody = document.getElementById('members-tbody');
+        const nextChunk = allMembers.slice(displayedCount, displayedCount + CHUNK_SIZE);
+        nextChunk.forEach(member => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = rowHtml(member);
+            tbody.appendChild(tr);
+        });
+        displayedCount += nextChunk.length;
+        const btn = document.getElementById('load-more-btn');
+        btn.style.display = (displayedCount >= allMembers.length) ? 'none' : 'block';
+    };
+
+    // ============ البحث والفلترة ============
+    window.filterMembers = function() {
+        const term = document.getElementById('search-input').value.toLowerCase().trim();
+        const unit = document.getElementById('filter-unit').value;
+        const role = document.getElementById('filter-role').value;
+        const filtered = allMembers.filter(m => {
+            const matchText = !term || m.name?.toLowerCase().includes(term) || m.phone?.includes(term) || m.national_id?.includes(term) || m.membership_number?.includes(term);
+            const matchUnit = !unit || m.unit === unit;
+            const matchRole = !role || m.role === role;
+            return matchText && matchUnit && matchRole;
+        });
+        const tbody = document.getElementById('members-tbody');
+        tbody.innerHTML = '';
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;">لا يوجد نتائج.</td></tr>';
+            return;
+        }
+        filtered.forEach(member => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = rowHtml(member);
+            tbody.appendChild(tr);
+        });
+        document.getElementById('load-more-btn').style.display = 'none';
+    };
+
+    // ============ التحقق من الرقم القومي ============
+    window.validateNationalId = function() {
+        const id = document.getElementById('f-national').value;
+        const errEl = document.getElementById('national-error');
+        if (id.length === 0) { errEl.innerText = ''; return true; }
+        if (id.length !== 14 || !/^\d{14}$/.test(id)) {
+            errEl.innerText = 'الرقم القومي يجب أن يكون 14 رقماً.';
+            return false;
+        }
+        const century = parseInt(id[0]);
+        if (![2,3].includes(century)) { errEl.innerText = 'الرقم القومي غير صحيح (خانة القرن).'; return false; }
+        const month = parseInt(id.substring(3,5));
+        const day = parseInt(id.substring(5,7));
+        if (month < 1 || month > 12) { errEl.innerText = 'شهر الميلاد غير صحيح.'; return false; }
+        if (day < 1 || day > 31) { errEl.innerText = 'يوم الميلاد غير صحيح.'; return false; }
+        const governorate = parseInt(id.substring(7,9));
+        if (governorate < 1 || governorate > 35) { errEl.innerText = 'كود المحافظة غير صحيح.'; return false; }
+        errEl.innerText = '';
+        return true;
+    };
+
+    // ============ إضافة/تعديل/حذف ============
+    window.openMemberForm = function() {
+        document.getElementById('member-form-title').innerText = 'إضافة عضو جديد';
+        document.getElementById('edit-member-id').value = '';
+        ['f-name','f-national','f-phone','f-membership','f-job','f-qualification','f-address','f-birth','f-image'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('f-role').value = '';
+        document.getElementById('f-unit').value = '';
+        document.getElementById('national-error').innerText = '';
+        document.getElementById('member-form-box').style.display = 'block';
+        document.getElementById('member-form-box').scrollIntoView({behavior:'smooth'});
+    };
+
+    window.closeMemberForm = function() {
+        document.getElementById('member-form-box').style.display = 'none';
+    };
+
+    window.editMember = function(id) {
+        const m = allMembers.find(x => x.id == id);
+        if (!m) return;
+        document.getElementById('member-form-title').innerText = 'تعديل بيانات: ' + m.name;
+        document.getElementById('edit-member-id').value = m.id;
+        document.getElementById('f-name').value = m.name || '';
+        document.getElementById('f-national').value = m.national_id || '';
+        document.getElementById('f-phone').value = m.phone || '';
+        document.getElementById('f-membership').value = m.membership_number || '';
+        document.getElementById('f-role').value = m.role || '';
+        document.getElementById('f-unit').value = m.unit || '';
+        document.getElementById('f-job').value = m.job || '';
+        document.getElementById('f-qualification').value = m.qualification || '';
+        document.getElementById('f-address').value = m.address || '';
+        document.getElementById('f-birth').value = m.birth_date || '';
+        document.getElementById('f-image').value = m.image_url || '';
+        document.getElementById('member-form-box').style.display = 'block';
+        document.getElementById('member-form-box').scrollIntoView({behavior:'smooth'});
+    };
+
+    window.saveMember = async function() {
+        const id = document.getElementById('edit-member-id').value;
+        const name = document.getElementById('f-name').value.trim();
+        const national = document.getElementById('f-national').value.trim();
+        const role = document.getElementById('f-role').value;
+        const unit = document.getElementById('f-unit').value;
+        if (!name || !national || !role || !unit) { alert('من فضلك اكمل الحقول المطلوبة (*)'); return; }
+        if (!validateNationalId()) { alert('الرقم القومي غير صحيح'); return; }
+
+        const payload = {
+            name, national_id: national, role, unit,
+            phone: document.getElementById('f-phone').value.trim() || null,
+            membership_number: document.getElementById('f-membership').value.trim() || null,
+            job: document.getElementById('f-job').value.trim() || null,
+            qualification: document.getElementById('f-qualification').value.trim() || null,
+            address: document.getElementById('f-address').value.trim() || null,
+            birth_date: document.getElementById('f-birth').value || null,
+            image_url: document.getElementById('f-image').value.trim() || null,
+            updated_at: new Date().toISOString()
         };
 
-        window.onload = () => { loadMembers(); };
-    </script>
+        try {
+            let result;
+            if (id) {
+                const old = allMembers.find(x => x.id == id);
+                result = await supabase.from('members').update(payload).eq('id', id).select();
+                if (!result.error) await logAudit('members', id, 'UPDATE', old, payload);
+            } else {
+                result = await supabase.from('members').insert([payload]).select();
+                if (!result.error) await logAudit('members', result.data[0].id, 'INSERT', null, payload);
+            }
+            if (result.error) throw result.error;
+            alert('تم الحفظ بنجاح ✅');
+            closeMemberForm();
+            await loadMembers();
+        } catch (e) {
+            alert('خطأ: ' + e.message);
+        }
+    };
+
+    window.deleteMember = async function(id, name) {
+        if (!confirm(`هل أنت متأكد من حذف العضو "${name}"؟ هذا الإجراء لا يمكن التراجع عنه.`)) return;
+        try {
+            const old = allMembers.find(x => x.id == id);
+            const { error } = await supabase.from('members').delete().eq('id', id);
+            if (error) throw error;
+            await logAudit('members', id, 'DELETE', old, null);
+            alert('تم الحذف.');
+            await loadMembers();
+        } catch (e) {
+            alert('خطأ: ' + e.message);
+        }
+    };
+
+    // ============ سجل التدقيق ============
+    async function logAudit(table, recordId, action, oldData, newData) {
+        try {
+            await supabase.from('audit_log').insert([{
+                table_name: table, record_id: String(recordId), action,
+                old_data: oldData, new_data: newData,
+                performed_by: currentUser?.email || 'unknown'
+            }]);
+        } catch (e) { console.warn('Audit log failed', e); }
+    }
+
+    async function loadAudit() {
+        const tbody = document.getElementById('audit-tbody');
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>';
+        const { data, error } = await supabase.from('audit_log').select('*').order('performed_at', {ascending: false}).limit(100);
+        if (error) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">خطأ: ${error.message}</td></tr>`; return; }
+        if (!data.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا يوجد سجلات.</td></tr>'; return; }
+        tbody.innerHTML = '';
+        data.forEach(log => {
+            const date = new Date(log.performed_at).toLocaleString('ar-EG');
+            tbody.innerHTML += `
+                <tr>
+                    <td dir="ltr" style="text-align:right;">${date}</td>
+                    <td>${log.performed_by}</td>
+                    <td>${log.table_name}</td>
+                    <td>${log.action}</td>
+                    <td dir="ltr" style="text-align:right;">${log.record_id || '-'}</td>
+                </tr>`;
+        });
+    }
+
+    // ============ تصدير Excel ============
+    window.exportToExcel = function() {
+        if (allMembers.length === 0) { alert('لا يوجد بيانات للتصدير'); return; }
+        const headers = ['الاسم','الرقم القومي','الهاتف','الموقع التنظيمي','رقم العضوية','الأمانة/الوحدة','الوظيفة','المؤهل','العنوان','تاريخ الميلاد'];
+        const rows = allMembers.map(m => [
+            m.name, m.national_id, m.phone, m.role, m.membership_number, m.unit, m.job, m.qualification, m.address, m.birth_date
+        ]);
+        const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(c => `"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `members_${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+    };
+
+    // ============ التنقل بين الصفحات ============
+    window.switchPage = function(pageId) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        const target = document.getElementById('page-' + pageId);
+        if (target) target.classList.add('active');
+        const navLink = document.getElementById('nav-' + pageId);
+        if (navLink) navLink.classList.add('active');
+        window.scrollTo(0, 0);
+
+        if (pageId === 'members') { displayedCount = 0; loadMembers(); }
+        if (pageId === 'structure') loadStructure();
+        if (pageId === 'reports') loadReports();
+        if (pageId === 'audit') loadAudit();
+    };
+
+    // ============ الهيكل التنظيمي ============
+    function normalizeText(text) {
+        if (!text) return '';
+        return text.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+    }
+
+    async function loadStructure() {
+        if (allMembers.length === 0) await loadMembers();
+
+        const leader = allMembers.find(m => m.role === 'أمين القسم');
+        document.getElementById('level-leader').innerHTML = leader ? `
+            <div class="org-card card-leader">
+                <img src="${leader.image_url || 'person.png'}" onerror="this.src='person.png'">
+                <h4>${leader.name}</h4>
+                <p>أمين القسم</p>
+            </div>` : '<p>غير محدد</p>';
+
+        const assistants = allMembers.filter(m => m.role === 'أمين مساعد' && m.unit === 'هيئة مكتب القسم');
+        const assistantsBox = document.getElementById('level-assistants');
+        assistantsBox.innerHTML = assistants.length ? '' : '<p>غير محدد</p>';
+        assistants.forEach(ast => {
+            assistantsBox.innerHTML += `
+                <div class="org-card">
+                    <img src="${ast.image_url || 'person.png'}" onerror="this.src='person.png'">
+                    <h4>${ast.name}</h4>
+                    <p>أمين مساعد</p>
+                </div>`;
+        });
+
+        const tanzim = allMembers.find(m => m.role === 'أمين التنظيم');
+        document.getElementById('level-tanzim').innerHTML = tanzim ? `
+            <div class="org-card" onclick="openDetails('أمانة التنظيم')" style="cursor:pointer;">
+                <img src="${tanzim.image_url || 'person.png'}" onerror="this.src='person.png'">
+                <h4>${tanzim.name}</h4>
+                <p>أمين التنظيم</p>
+            </div>` : '<p>غير محدد</p>';
+
+        const amanatContainer = document.getElementById('level-amanat');
+        amanatContainer.innerHTML = '';
+        const synonyms = {
+            "ذوي الهمم": "الاشخاص ذوى الاعاقة",
+            "الصحه والسكان": "الصحة والاسكان",
+            "الاسكان والمرافق": "الاسكان والمرافق",
+            "العمل الاهلي": "العمل الاهلي",
+            "الاعلام": "الاعلام",
+            "المرأة": "المراة"
+        };
+        amanatList.forEach(amanah => {
+            let searchPart = amanah.replace('أمانة', '').trim();
+            let normalizedSearch = normalizeText(searchPart);
+            if (synonyms[searchPart]) normalizedSearch = normalizeText(synonyms[searchPart]);
+            const ameen = allMembers.find(m =>
+                m.unit === 'هيئة مكتب القسم' &&
+                m.role?.includes('أمين') &&
+                !m.role.includes('مساعد') &&
+                (normalizeText(m.role).includes(normalizedSearch) || normalizeText(m.role).includes(normalizeText(searchPart)))
+            );
+            amanatContainer.innerHTML += `
+                <div class="org-card" onclick="openDetails('${amanah}')" style="cursor:pointer;">
+                    <img src="${ameen ? (ameen.image_url || 'person.png') : 'person.png'}" onerror="this.src='person.png'">
+                    <h4>${ameen ? ameen.name : 'غير محدد'}</h4>
+                    <p>${amanah}</p>
+                </div>`;
+        });
+
+        const officeMembers = allMembers.filter(m => m.unit === 'هيئة مكتب القسم' && m.role === 'عضو هيئة مكتب');
+        const officeContainer = document.getElementById('level-office-members');
+        officeContainer.innerHTML = officeMembers.length ? '' : '<p>غير محدد</p>';
+        officeMembers.forEach(member => {
+            officeContainer.innerHTML += `
+                <div class="org-card">
+                    <img src="${member.image_url || 'person.png'}" onerror="this.src='person.png'">
+                    <h4>${member.name}</h4>
+                    <p>عضو هيئة مكتب</p>
+                </div>`;
+        });
+
+        const wehdatContainer = document.getElementById('level-wehdat');
+        wehdatContainer.innerHTML = '';
+        wehdatList.forEach(wehda => {
+            const ameen = allMembers.find(m =>
+                m.unit === wehda && (m.role?.includes('أمين الشياخ') || m.role?.includes('أمين التنظيم'))
+            );
+            wehdatContainer.innerHTML += `
+                <div class="org-card" onclick="openDetails('${wehda}')" style="cursor:pointer;">
+                    <img src="${ameen ? (ameen.image_url || 'person.png') : 'person.png'}" onerror="this.src='person.png'">
+                    <h4>${ameen ? ameen.name : 'غير محدد'}</h4>
+                    <p>${wehda}</p>
+                </div>`;
+        });
+    }
+
+    window.openDetails = async function(title) {
+        document.getElementById('details-title').innerText = title;
+        window.switchPage('details');
+        const committeeGrid = document.getElementById('committee-members');
+        committeeGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">جاري التحميل...</p>';
+        if (allMembers.length === 0) await loadMembers();
+        const committeeMembers = allMembers.filter(m => m.unit === title);
+        committeeGrid.innerHTML = '';
+        if (committeeMembers.length === 0) {
+            committeeGrid.innerHTML = '<p style="grid-column: 1/-1; text-align:center;">لا يوجد أعضاء مسجلين.</p>';
+        } else {
+            committeeMembers.forEach(member => {
+                committeeGrid.innerHTML += `
+                    <div class="org-card">
+                        <img src="${member.image_url || 'person.png'}" onerror="this.src='person.png'">
+                        <h4>${member.name}</h4>
+                        <p>${member.role || '-'}</p>
+                    </div>`;
+            });
+        }
+    };
+
+    // ============ الحضور ============
+    window.loadAttendanceList = async function() {
+        const title = document.getElementById('meeting-title').value;
+        const committee = document.getElementById('meeting-committee').value;
+        const date = document.getElementById('meeting-date').value;
+        if (!title || !date) { alert('من فضلك اكتب عنوان الاجتماع والتاريخ'); return; }
+        if (allMembers.length === 0) await loadMembers();
+
+        let targetMembers = committee === 'هيئة مكتب القسم'
+            ? allMembers.filter(m => m.unit === 'هيئة مكتب القسم')
+            : allMembers.filter(m => m.unit === committee);
+
+        if (targetMembers.length === 0) {
+            alert('لا يوجد أعضاء مسجلين في هذا التشكيل.');
+            return;
+        }
+
+        currentAttendance = targetMembers.map(m => ({ name: m.name, status: '' }));
+        const listContainer = document.getElementById('attendance-list');
+        listContainer.innerHTML = '';
+        document.getElementById('attendance-title').innerText = `قائمة حضور: ${committee}`;
+        document.getElementById('attendance-box').style.display = 'block';
+
+        targetMembers.forEach((member, index) => {
+            listContainer.innerHTML += `
+                <div class="attendance-item">
+                    <span style="font-weight: 700;">${member.name}</span>
+                    <div class="status-buttons">
+                        <button class="status-btn btn-present" onclick="setStatus(${index}, 'حاضر', this)">حاضر</button>
+                        <button class="status-btn btn-absent" onclick="setStatus(${index}, 'غائب', this)">غائب</button>
+                        <button class="status-btn btn-excused" onclick="setStatus(${index}, 'اعتذر', this)">اعتذر</button>
+                    </div>
+                </div>`;
+        });
+    };
+
+    window.setStatus = function(index, status, btn) {
+        currentAttendance[index].status = status;
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    };
+
+    window.saveAttendance = async function() {
+        const title = document.getElementById('meeting-title').value;
+        const committee = document.getElementById('meeting-committee').value;
+        const date = document.getElementById('meeting-date').value;
+        const missing = currentAttendance.find(a => a.status === '');
+        if (missing) { alert('من فضلك سجل حضور كل الأعضاء أولاً.'); return; }
+        try {
+            const { data: meetingData, error: meetingError } = await supabase
+                .from('meetings').insert([{ title, committee, meeting_date: date }]).select();
+            if (meetingError) throw meetingError;
+            const meetingId = meetingData[0].id;
+            const attendanceRecords = currentAttendance.map(a => ({
+                meeting_id: meetingId, member_name: a.name, status: a.status
+            }));
+            const { error: attendanceError } = await supabase.from('attendance').insert(attendanceRecords);
+            if (attendanceError) throw attendanceError;
+            alert('تم حفظ الحضور بنجاح! 🎉');
+            document.getElementById('attendance-box').style.display = 'none';
+            document.getElementById('meeting-title').value = '';
+            loadReports();
+        } catch (error) {
+            alert('حدث خطأ: ' + error.message);
+        }
+    };
+
+    // ============ التقارير ============
+    async function loadReports() {
+        if (allMembers.length === 0) await loadMembers();
+        const counts = {};
+        allMembers.forEach(m => { const u = m.unit || 'غير محدد'; counts[u] = (counts[u] || 0) + 1; });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+        if (chartInstance) chartInstance.destroy();
+        const ctx = document.getElementById('unitsChart').getContext('2d');
+        chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: sorted.map(item => item[0]),
+                datasets: [{ label: 'عدد الأعضاء', data: sorted.map(item => item[1]), backgroundColor: '#1976d2' }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        const tbody = document.getElementById('reports-tbody');
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">جاري تحميل التقارير...</td></tr>';
+        const { data: meetings, error } = await supabase.from('meetings').select('*').order('meeting_date', { ascending: false });
+        if (error) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">خطأ: ${error.message}</td></tr>`; return; }
+        if (meetings.length === 0) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا يوجد اجتماعات مسجلة حتى الآن.</td></tr>'; return; }
+
+        tbody.innerHTML = '';
+        for (let meeting of meetings) {
+            const { data: attendance } = await supabase.from('attendance').select('*').eq('meeting_id', meeting.id);
+            const present = attendance.filter(a => a.status === 'حاضر').length;
+            const absent = attendance.filter(a => a.status === 'غائب').length;
+            const excused = attendance.filter(a => a.status === 'اعتذر').length;
+            const safeTitle = (meeting.title || '').replace(/'/g, '');
+            const safeCommittee = (meeting.committee || '').replace(/'/g, '');
+            tbody.innerHTML += `
+                <tr>
+                    <td style="font-weight: 700;">${meeting.title}</td>
+                    <td>${meeting.committee}</td>
+                    <td dir="ltr">${meeting.meeting_date}</td>
+                    <td style="color: var(--success); font-weight: 700;">${present}</td>
+                    <td style="color: var(--danger); font-weight: 700;">${absent}</td>
+                    <td style="color: var(--warning); font-weight: 700;">${excused}</td>
+                    <td>
+                        <button class="btn-main" style="padding: 5px 10px; font-size: 0.8rem; display:inline-block; margin:0 5px;" onclick="showPrintSheet('${meeting.id}', '${safeTitle}', '${safeCommittee}', '${meeting.meeting_date}')">كشف التوقيعات</button>
+                        <button class="btn-delete" onclick="deleteMeeting('${meeting.id}')">حذف</button>
+                    </td>
+                </tr>`;
+        }
+    }
+
+    // ============ كشف التوقيعات ============
+    window.showPrintSheet = async function(meetingId, title, committee, date) {
+        document.getElementById('print-meeting-title').innerText = title;
+        document.getElementById('print-committee-name').innerText = committee;
+        document.getElementById('print-meeting-date').innerText = 'التاريخ: ' + date;
+        const tbody = document.getElementById('print-tbody');
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>';
+        const { data: attendance, error } = await supabase.from('attendance').select('*').eq('meeting_id', meetingId);
+        if (error) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">خطأ: ${error.message}</td></tr>`; return; }
+        tbody.innerHTML = '';
+        let counter = 1;
+        for (let record of attendance) {
+            const member = allMembers.find(m => m.name === record.member_name);
+            tbody.innerHTML += `
+                <tr>
+                    <td>${counter++}</td>
+                    <td style="font-weight:700;">${record.member_name}</td>
+                    <td dir="ltr">${member ? (member.national_id || '-') : '-'}</td>
+                    <td>${member ? (member.role || '-') : '-'}</td>
+                    <td style="width: 150px;"></td>
+                </tr>`;
+        }
+        window.switchPage('print-sheet');
+    };
+
+    window.deleteMeeting = async function(meetingId) {
+        if (!confirm('هل أنت متأكد من حذف هذا الاجتماع؟')) return;
+        try {
+            const { error } = await supabase.from('meetings').delete().eq('id', meetingId);
+            if (error) throw error;
+            alert('تم حذف الاجتماع بنجاح!');
+            loadReports();
+        } catch (error) {
+            alert('حدث خطأ أثناء الحذف: ' + error.message);
+        }
+    };
+
+    // ============ التهيئة ============
+    window.addEventListener('load', async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+            const { data: userRow } = await supabase.from('app_users').select('*').eq('email', session.user.email).maybeSingle();
+            if (userRow) {
+                currentUser = userRow;
+                applyPermissions();
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('welcome-user').innerText = `مرحباً: ${currentUser.full_name || currentUser.email} (${currentUser.role})`;
+                await loadMembers();
+                return;
+            }
+        }
+        document.getElementById('login-screen').style.display = 'flex';
+    });
+</script>
 </body>
 </html>
